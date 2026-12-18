@@ -22,3 +22,4 @@ Built with [three.js](https://threejs.org/).
 - 28 more answer lists (managers, captains, World Cup final scorers, club nicknames, goalkeepers who scored and more): over 530 prompts in all.
 - Four new shot animations: stuck in the mud, catching dive, rebound tap-in and giant mode.
 - Sticker book: 18 achievements to unlock, shown in the lobby.
+- Ultra graphics: supersampled resolution, 4096 shadows, 8x anti-aliasing and extra sharpening. All post-processing levels also get an anamorphic light streak, a sun lens flare, depth of field in slow-mo and replays, and light film grain.
