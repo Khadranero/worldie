@@ -23,3 +23,6 @@ Built with [three.js](https://threejs.org/).
 - Four new shot animations: stuck in the mud, catching dive, rebound tap-in and giant mode.
 - Sticker book: 18 achievements to unlock, shown in the lobby.
 - Ultra graphics: supersampled resolution, 4096 shadows, 8x anti-aliasing and extra sharpening. All post-processing levels also get an anamorphic light streak, a sun lens flare, depth of field in slow-mo and replays, and light film grain.
+
+## Play on your phone
+Open https://khadranero.github.io/top-bins/ on your phone. To install it like an app, tap Share and then Add to Home Screen on iPhone, or the menu and then Install app on Android. After the first visit it also works offline. Portrait and landscape both work, and goals vibrate on Android.
