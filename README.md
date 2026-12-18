@@ -17,3 +17,8 @@ A football trivia game in the style of Krillion. Seven prompts, 25 seconds each.
 It is plain HTML and JavaScript. Open `index.html` through any static server, for example `python3 -m http.server`.
 
 Built with [three.js](https://threejs.org/).
+
+## New in this update
+- 28 more answer lists (managers, captains, World Cup final scorers, club nicknames, goalkeepers who scored and more): over 530 prompts in all.
+- Four new shot animations: stuck in the mud, catching dive, rebound tap-in and giant mode.
+- Sticker book: 18 achievements to unlock, shown in the lobby.

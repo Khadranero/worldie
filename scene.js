@@ -815,6 +815,27 @@ api.snap=()=>{snapIn=0};
 let qual='auto';api.quality=q=>{if(!api.ok)return;qual=q;if(q==='auto'){tier=0;frames=0;slow=.016}else tier=q==='low'?2:0;if(post)post.on=q!=='low';blades.visible=q!=='low';ren.setPixelRatio(q==='low'?Math.min(1,devicePixelRatio||1):Math.min(devicePixelRatio||1,W<700?1.75:1.6));ren.setSize(W,H,false);sizePost();const m=q==='low'?1024:2048;if(sun.shadow.mapSize.x!==m){sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}};
 const doSnap=()=>{const c=ren.domElement,w=560,h=340,o=document.createElement('canvas');o.width=w;o.height=h;const s=Math.max(w/c.width,h/c.height)*(W<H?1:1.55),dw=c.width*s,dh=c.height*s,v=U.g.position.clone().setY(celeb==='ST'||celeb==='PILE'||celeb==='WORM'||celeb==='SWIM'||celeb==='BELLY'?.5:1).project(cam),px=(v.x*.5+.5)*dw,py=(.5-v.y*.5)*dh;o.getContext('2d').drawImage(c,clamp(w/2-px,w-dw,0),clamp(h*.58-py,h-dh,0),dw,dh);try{fire2('snap',o.toDataURL('image/jpeg',.82))}catch(e){}};
 
+Object.assign(ACT,{
+ mudstop(){const ts=.95,M0=at(P,Math.min(dist*.55,9),.3),dur=1.4,te=ts+dur;const f=(A,t,dt)=>{standard(A,t,ts,.5);
+  if(t>=ts&&t<te){const u=(t-ts)/dur,e=1-(1-u)**2.2;ball.position.lerpVectors(P,M0,e).setY(.125);roll(dt,10*(1-u))}else if(t>=te){once(A,'m',true,()=>{beat(A);fire('slap');fire('laugh');eTarget=.4;for(let i=0;i<26;i++)emit(V(M0.x,.1,M0.z),V(rnd(-2,2),rnd(1,3.5),rnd(-2,2)),.8,.09,'#6b4a2c',-9,0,9)})}
+  const w0=te+.3,q=clamp((t-w0)/1.6,0,1),dst=V(M0.x,0,M0.z-.6);if(t<w0)guard(t);else if(q<1){walk(K,V(0,0,.5),dst,q,t*7);mood(K,'happy')}else{const k=t-w0-1.6;K.g.position.copy(dst);face(K,M0.x-dst.x,M0.z-dst.z);setPose(K,track([[0,PO.scoop],[.5,PO.hold],[3,PO.hold]],k));if(k>.25)ball.position.copy(K.g.position).addScaledVector(V(M0.x-dst.x,0,M0.z-dst.z).normalize(),.4).setY(mix(.125,1.15,sm((k-.25)/.3)))}
+  if(t<ts+.3)chase(0,.8);else{const k=sm((t-ts-.3)/1.2);camP.lerp(V(M0.x+5.5,3.2,M0.z+4.5),k*.08);camT.lerp(V(M0.x*.6,.8,M0.z*.6),k*.1)}react(A,t,w0+2.4,PO.shrug,1.2)};f.keep=1;return f},
+ catchdive(){const s=sideOf(),ts=.95,dur=clamp(dist/24,.55,1.7),F=flight(V(s*2.6,1.3,.65),.3+dist*.03,s*.8,dur),te=ts+dur;return(A,t,dt)=>{standard(A,t,ts,1);if(t<te-.42)guard(t);else keeperDive((t-te+.42)/.62,s*2.6,1.3);
+  if(t>=ts&&t<te){F.at((t-ts)/dur,ball.position);roll(dt,20)}else if(t>=te){once(A,'c',true,()=>{beat(A);fire('catch');fire('groan');eTarget=.5;mood(K,'happy')});K.rh.getWorldPosition(ball.position);ball.position.y=Math.max(.15,ball.position.y)}
+  chase((t-ts)/dur,.5);react(A,t,te+1.4,PO.head,1.3)}},
+ rebound(){const s=sideOf(),ts=.95,d1=clamp(dist/24,.5,1.5),t1=ts+d1,K0=V(s*.7,1,.75),Rb=V(-s*1.1,.125,5.2),t2=t1+.85,te=t2+.3,L=V(-s*2.7,.35,0);const f=(A,t,dt)=>{if(t<ts+.5)standard(A,t,ts,1);
+  if(t<t1-.3)guard(t);else keeperDive((t-t1+.3)/.5,s*1.4,1);
+  if(t>=ts&&t<t1){const u=(t-ts)/d1;ball.position.lerpVectors(P.clone().setY(.125),K0,u);roll(dt,20)}else if(t>=t1&&t<t2){once(A,'par',true,()=>{fire('catch');shake=.2;eTarget=.5});const u=(t-t1)/(t2-t1);ball.position.lerpVectors(K0,Rb,u);ball.position.y=Math.max(.125,mix(1,.125,u)+1.6*u*(1-u));roll(dt,-10)}else if(t>=t2&&t<te){once(A,'k2',true,()=>{fire('kick',.7);divot(.6)});ball.position.lerpVectors(Rb,L,(t-t2)/(te-t2))}else if(t>=te)goalIn(A,L.x,.35,.5,{v:1.2});
+  if(t>=ts+.5&&t<te+.6){const a=at(P,-.42,-.2),b=V(Rb.x+s*.25,0,Rb.z+.55),k=clamp((t-ts-.5)/(t2-ts-.6),0,1);U.g.position.lerpVectors(a,b,k);face(U,b.x-a.x||.01,b.z-a.z);setPose(U,t<t2-.2?run(t*17):track([[t2-.2,run((t2-.2)*17)],[t2-.08,PO.wind],[t2,PO.hit],[t2+.2,PO.follow],[t2+.6,PO.idle]],t))}
+  chase((t-ts)/(te-ts),.5);celebrate(A,t,te+1.3,false)};f.keep=1;return f},
+ titan(){const s=sideOf(),ts=2.15,dur=clamp(dist/30,.4,1.2),F=flight(V(s*2,1.6,0),.3,0,dur),te=ts+dur;const f=(A,t,dt)=>{const g=mix(1,3.4,sm((t-.4)/.9));U.g.scale.setScalar(g);once(A,'gr',t>.4,()=>{fire('grow');poof(U.g.position,'#ffffff',18)});
+  const a=at(P,-2.3,-.75),b=at(P,-.42*3.4,-.2*3.4);
+  if(t<1.35){U.g.position.copy(a);face(U,D.x,D.z);setPose(U,{...PO.wide,lS:2.4,rS:2.4,hx:-.3});mood(U,'happy')}else if(t<ts+.6){U.g.position.lerpVectors(a,b,sm((t-1.35)/(ts-1.45)));face(U,D.x,D.z);setPose(U,t<ts-.3?run(t*8):track([[ts-.3,run((ts-.3)*8)],[ts-.12,PO.wind],[ts,PO.hit],[ts+.25,PO.follow],[ts+.6,PO.idle]],t));once(A,'st'+Math.floor(t*2.5),t<ts-.25,()=>{shake=.4;fire('bang');divot(1.2)})}
+  once(A,'k',t>=ts,()=>{fire('kick',2);shake=1;fx.hit=1;fire('flash')});if(t>=ts&&t<te){F.at((t-ts)/dur,ball.position);trail('#ff6a10',6,.4);roll(dt,40)}else if(t>=te){ripNet(A,s*2,1.6,s);aftermath(t,te)}else if(t>1.3){setPose(K,{...PO.wide,lS:2.6,rS:2.6,y:Math.sin(t*40)*.02});mood(K,'sad')}else guard(t);
+  if(t<ts){camP.copy(cp0).lerp(at(P,-6.5,5.8,.6),sm(t/.9));camT.copy(ct0).lerp(V(U.g.position.x,g*1.15,U.g.position.z),sm(t/.9))}else{once(A,'cc',true,()=>cp0.copy(camP));chase((t-ts)/dur,.5)}
+  works(A,t,te+1.6);celebrate(A,t,te+1.6,true)};f.keep=1;f.rs=ts-.25;f.re=te+.5;return f}
+});
+
 const mkAct=(kind,o)=>{const step=ACT[kind]();return{f:{},t:0,kind,done:false,step,...o}};
 api.kinds=()=>Object.keys(ACT);
 api.play=(kind,cel)=>new Promise(res=>{celeb=cel||celeb;gag=null;hideProps();loose.on=false;if(kind==='c_intro'){stage(0,30)}else if(kind[1]!=='_'){camIdle();U.g.position.copy(at(P,-2.3,-.75))}else if(kind[0]==='c'){stage(0,16);camIdle()}act=mkAct(kind,{res});mode='act'});

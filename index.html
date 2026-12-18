@@ -43,6 +43,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.d{font-family:var(--d);font-weight:800;line-height
 .kick{position:sticky;bottom:0;background:var(--pitch);margin:0 -26px;padding:14px 26px max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);margin-top:auto}.kick .go{flex:1 1 180px}
 #lobby .lead2{color:var(--soft);margin-top:4px}.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--deep);border-radius:8px;padding:4px}.seg button{flex:1 0 auto;min-width:74px;background:transparent;border-radius:6px;font-weight:600;font-size:15px;padding:0 4px}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 .crow{background:var(--deep);border-radius:10px;padding:14px 16px 16px}.crow .go{margin-top:12px;width:100%;background:#fff}
+#stick{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}#stick li{display:flex;gap:8px;align-items:center;background:var(--deep);border-radius:8px;padding:8px;opacity:.55}#stick li.on{opacity:1;background:#fff;color:var(--ink)}#stick b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 18px/1 var(--d)}#stick li.on b{background:var(--card)}#stick span{font-size:12px;line-height:1.25}#stick strong{display:block;font-size:14px}
+#toast{position:fixed;z-index:9;right:14px;bottom:90px;background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;box-shadow:0 6px 0 rgba(8,48,26,.35);pointer-events:none}#toast small{display:block;font-weight:600;font-size:13px}#toast b{font:800 26px/1 var(--d)}#toast.in{animation:in .4s cubic-bezier(.2,.9,.3,1.2)}
 #rec{color:var(--soft)}#rec b{color:#fff}
 @media(max-width:760px){#lobby,#ft,#car{width:100%;top:40%;border-radius:16px 16px 0 0;padding:18px 18px 0;gap:16px}.kick{margin-inline:-18px;padding-inline:18px}#lobby h1{font-size:54px}}
 </style>
@@ -61,6 +63,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.d{font-family:var(--d);font-weight:800;line-height
  <div><h2>Graphics</h2><div class="seg" id="ogfx" role="group" aria-label="Graphics quality" style="margin-top:8px"></div></div>
  <div><h2>Conditions</h2><div id="wx" class="seg" role="group" aria-label="Conditions" style="margin-top:8px"></div></div>
  <div><h2>Two players, one screen</h2><p class="lead2">Take turns, five prompts each. Most points wins.</p><div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-end"><label class="f" style="flex:1">Rival's name<input id="p2" maxlength="8" autocomplete="off" spellcheck="false"></label><button class="alt" id="duo" style="height:46px">Head to head</button></div></div>
+ <div><h2>Sticker book <em id="bdn" style="font-style:normal;color:var(--card)"></em></h2><ul id="stick"></ul></div>
  <div><h2>What your answer does</h2><p class="lead2">Every outcome has several animations, shuffled so you won't see the same one twice in a row.</p><ol id="tiers" style="margin-top:8px"></ol></div>
  <p id="rec"></p>
  <div class="kick"><button class="go" id="daily">Play today's match</button><button class="alt" id="friendly">Friendly</button></div>
@@ -133,7 +136,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.d{font-family:var(--d);font-weight:800;line-height
 #wipe{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}#wipe i{position:absolute;top:-10%;bottom:-10%;left:-60%;width:50%;transform:skewX(-18deg);animation:wp .72s cubic-bezier(.5,0,.4,1) both}#wipe i:nth-child(2){animation-delay:.05s;width:26%}#wipe i:nth-child(3){animation-delay:.1s;width:12%}@keyframes wp{to{left:150%}}
 @media(prefers-reduced-motion:reduce){#wipe{display:none}}
 </style>
-<div id="card" hidden></div><div id="goalt" hidden aria-hidden="true"></div><div id="wipe" hidden></div>
+<div id="card" hidden></div><div id="toast" hidden aria-live="polite"></div><div id="goalt" hidden aria-hidden="true"></div><div id="wipe" hidden></div>
 <section id="car" hidden><div id="carb"></div><div class="kick"><button class="go" id="cgo">Play match</button><button class="alt" id="chome">Dressing room</button></div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
