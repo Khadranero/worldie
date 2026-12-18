@@ -231,9 +231,9 @@ const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun
 const pop=(s,b)=>{const t=$('toast');t.innerHTML='<small></small><b></b>';t.firstChild.textContent=s;t.lastChild.textContent=b;t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');clearTimeout(t.t);t.t=setTimeout(()=>t.hidden=true,2600)};
 const nst=(t,busy)=>{$('netA').hidden=true;$('netB').hidden=false;$('nst').textContent=t;$('nst').classList.toggle('busy',!!busy);$('nagain').hidden=!(NET.conn&&NET.conn.open)};
 const live=()=>!!(NET.conn&&NET.conn.open);
-const netURL=c=>(/github\.io$/.test(location.hostname)?location.href.split(/[?#]/)[0]:'https://khadranero.github.io/worldie/')+'?room='+c;
+const netURL=c=>(/github\.io$/.test(location.hostname)?location.href.split(/[?#]/)[0]:'https://playworldie.github.io/')+'?room='+c;
 const loadPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js?v=1.5.4';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
-const HINT=/github\.io$/.test(location.hostname)?'':' Online play works best at khadranero.github.io/worldie.';
+const HINT=/github\.io$/.test(location.hostname)?'':' Online play works best at playworldie.github.io.';
 function netReset(msg){const p=NET.peer,c=NET.conn;Object.assign(NET,{peer:null,conn:null,host:false,code:'',opp:[],oppDone:false,oppQuit:false});try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}$('netA').hidden=false;$('netB').hidden=true;$('rlink').hidden=true;$('nerr').textContent=msg||''}
 const send=o=>{try{live()&&NET.conn.send(o)}catch(e){}};
 const oppGoals=()=>NET.opp.filter(l=>l&&(l.pts>=60||l.goal)).length,oppPts=()=>NET.opp.reduce((a,l)=>a+(l?l.pts:0),0);
