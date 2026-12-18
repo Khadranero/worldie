@@ -26,3 +26,6 @@ Built with [three.js](https://threejs.org/).
 
 ## Play on your phone
 Open https://khadranero.github.io/top-bins/ on your phone. To install it like an app, tap Share and then Add to Home Screen on iPhone, or the menu and then Install app on Android. After the first visit it also works offline. Portrait and landscape both work, and goals vibrate on Android.
+
+## Online 1v1
+Tap **Create room** in the lobby and send your friend the 5-letter code or the invite link. You both answer the same seven prompts at the same time and see each other's answers live. Most goals wins and points break ties. Send emoji reactions mid-match. It runs peer-to-peer over WebRTC (PeerJS), so you don't need to be on the same network and there's no server to run.
