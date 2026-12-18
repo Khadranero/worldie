@@ -1,0 +1,19 @@
+# Top Bins
+
+A football trivia game in the style of Krillion. Seven prompts, 25 seconds each. Any correct answer counts, but the rarer it is, the better your player strikes the ball.
+
+**Play it:** https://khadranero.github.io/top-bins/
+
+## Features
+- 3D stadium with weather (sun, night, rain, snow) and a kick-off intro
+- 60+ shot animations, several for every score, shuffled so they don't repeat
+- 500+ prompts that rotate so you rarely see the same one twice
+- Daily match, unlimited friendlies, two-player mode
+- Career mode: from Sunday League to the World Cup final, with transfers, skills and defending
+- Customise your player: kit, number, hair, extras, ball and shot trail
+- Graphics setting (Auto / High / Low) for slower devices
+
+## Run locally
+It is plain HTML and JavaScript. Open `index.html` through any static server, for example `python3 -m http.server`.
+
+Built with [three.js](https://threejs.org/).
